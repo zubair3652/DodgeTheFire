@@ -40,6 +40,26 @@ Run the game
 .venv\Scripts\python.exe DodgeTheFire.py
 ```
 
+Standalone executable (.exe)
+
+A pre-built executable is available in `dist/DodgeTheFire.exe`. However, antivirus software may flag it as suspicious (this is common for unsigned executables built with PyInstaller).
+
+**If the .exe is blocked:**
+1. **Whitelist in antivirus** — Add `dist/DodgeTheFire.exe` to your antivirus exceptions/whitelist
+2. **Run Python version** — Use the steps above to run `DodgeTheFire.py` directly
+3. **Build your own** — Follow the "Build executable from source" section below
+
+Build executable from source
+
+```powershell
+cd "D:\Documents\GitHub\DodgeTheFire"
+.venv\Scripts\Activate.ps1
+python -m pip install pyinstaller
+pyinstaller --onefile --windowed --icon=images/Dodge.ico --add-data "images:images" --noupx DodgeTheFire.py
+```
+
+The exe will be created in `dist/DodgeTheFire.exe`.
+
 Controls
 - Arrow keys: move player (left/right/up/down)
 - Space: pause/unpause
