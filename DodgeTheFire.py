@@ -43,7 +43,9 @@ if os.path.exists(icon_path):
 clock = pygame.time.Clock()
 
 # Load player image
-player_path = os.path.join(base_path, "images", "Player.png")
+# Option: use "Snowman.png" for snowman sprite, or "Player.png" for default
+player_sprite = "Snowman.png"
+player_path = os.path.join(base_path, "images", player_sprite)
 player_image = pygame.image.load(player_path)
 player_rect = player_image.get_rect()
 player_rect.topleft = (
